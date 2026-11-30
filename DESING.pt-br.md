@@ -129,7 +129,7 @@ Use `clamp()` para os tamanhos fluidos, por exemplo
 | Tratamento | Preto e branco com leve tom azulado e contraste alto |
 | Formato | WebP ou AVIF, servidos por `next/image` |
 | Hero | Imagem de largura total com gradiente escuro por cima para garantir o contraste do texto. A classe `.hero-image-gradient` já existe vazia em `globals.css` |
-| Retratos | Monogramas ou ilustrações. Não use fotos dos atores (veja o [documento 02](./02-produto-e-conteudo.md#aspectos-legais-e-de-propriedade-intelectual)) |
+| Retratos | Monogramas ou ilustrações. Não use fotos dos atores |
 | Texto alternativo | Imagens decorativas usam `alt=""`. Imagens com conteúdo têm descrição |
 | `quality` | `HeroSection` usa `quality="100"`. Valores entre 75 e 85 reduzem bastante o peso sem perda visível |
 
@@ -143,10 +143,36 @@ Use `clamp()` para os tamanhos fluidos, por exemplo
   Toda animação nova deve respeitar essa preferência (no Tailwind,
   `motion-safe:` e `motion-reduce:`).
 
+### Animações de texto (framer-motion)
+
+Os componentes ficam em `src/_components/motion/` e são importados de
+`@/_components/motion`. Eles são Client Components, mas podem ser usados dentro
+de Server Components normalmente.
+
+| Componente | Efeito | Onde é usado |
+| --- | --- | --- |
+| `MotionProvider` | `LazyMotion` (só `domAnimation`, modo `strict`) + `MotionConfig reducedMotion="user"` | `src/app/layout.tsx` |
+| `SplitText` | Revela o texto palavra por palavra, por trás de uma máscara | `h1` do hero, `h2` do `SectionHeading`, citação, `StatusPage` |
+| `FadeIn` | Bloco que sobe levemente e aparece | Eyebrows, parágrafos, botões, `PageHeader` |
+| `Stagger` + `StaggerItem` | Itens que aparecem em cascata | Estatísticas, áreas de atuação, sócios, requisitos, contato |
+
+Regras:
+
+- **Uma vez só.** Tudo anima ao entrar na viewport (`once: true`) ou na
+  montagem (`trigger="mount"`, para o que está acima da dobra). Nada repete.
+- **Curto e quieto.** Deslocamentos de 6 a 16 px, curva `EASE_OUT`
+  (`[0.22, 1, 0.36, 1]`), durações de 0,5 a 0,9 s.
+- **Use `m.*`, nunca `motion.*`.** O `LazyMotion` está em modo `strict`.
+- **Movimento reduzido.** Com `prefers-reduced-motion`, o `MotionConfig`
+  desliga os deslocamentos e mantém só a opacidade.
+- **Leitores de tela.** O `SplitText` mantém a frase inteira num `sr-only` e
+  marca as palavras animadas com `aria-hidden`.
+- **Não anime elementos com `.transition-normal`.** O `transition: all` do CSS
+  briga com o framer-motion. Anime o texto de dentro (como nos cards de atuação).
+
 ## Acessibilidade
 
 - Um único `h1` por página e hierarquia de títulos sem saltos.
-- Link "Pular para o conteúdo" no começo do `Header`.
 - Foco visível em todos os elementos interativos. Não remova o `outline` sem
   substituir.
 - Contraste conforme a tabela de [Cores](#contraste-wcag-21).

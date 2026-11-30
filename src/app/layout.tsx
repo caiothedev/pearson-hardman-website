@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import { SITE } from "@/_data/site"
 import Header from "@/_components/Header"
+import { MotionProvider } from "@/_components/motion"
 import { nimbusSans, itcBlair } from "@/fonts"
 import "./globals.css"
 
@@ -71,8 +72,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     return (
         <html lang="pt-BR" className={`${nimbusSans.variable} ${itcBlair.variable} h-full antialiased`}>
             <body className="min-h-full flex flex-col">
-                <Header />
-                {children}
+                <MotionProvider>
+                    <Header />
+                    {children}
+                </MotionProvider>
             </body>
         </html>
     )

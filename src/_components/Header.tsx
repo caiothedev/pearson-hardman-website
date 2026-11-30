@@ -8,12 +8,6 @@ import HeaderContainer, { HeaderContainerFallback } from "@/_components/HeaderCo
 export default function Header() {
     return (
         <header className="sticky top-0 z-50 bg-black-background text-white-text">
-            <a
-                href="#conteudo"
-                className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:bg-white-background focus:text-black-text focus:px-4 focus:py-2 font-blair font-bold uppercase text-xs tracking-[0.2em]"
-            >
-                Pular para o conteúdo
-            </a>
             <Suspense fallback={<HeaderContainerFallback />}>
                 <HeaderContainer>
                     <HeaderActions>

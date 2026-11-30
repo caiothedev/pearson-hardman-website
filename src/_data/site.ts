@@ -6,7 +6,7 @@
 export const SITE = {
     name: "Pearson Hardman",
     url: "https://pearsonhardman.com",
-    domain: "pearsonhardman.com.br",
+    domain: "pearsonhardman.com",
     description:
         "Firma de advocacia corporativa de Manhattan: fusões e aquisições, contencioso empresarial e direito societário. Site fictício inspirado na série Suits.",
 }
@@ -33,6 +33,7 @@ export const ADDRESS = {
     phone: "(212) 555-0188",
     fax: "(212) 555-0189",
     phoneHref: "tel:+12125550188",
+    faxHref: "tel:+12125550189",
 }
 
 export const STATS = [

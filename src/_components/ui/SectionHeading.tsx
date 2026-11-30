@@ -1,3 +1,5 @@
+import { FadeIn, SplitText } from "@/_components/motion"
+
 type SectionHeadingProps = {
     id: string
     eyebrow: string
@@ -14,13 +16,21 @@ export default function SectionHeading({ id, eyebrow, title, intro, tone = "ligh
 
     return (
         <div className={`flex flex-col gap-5 max-w-3xl ${alignment}`}>
-            <p className={`font-blair font-bold uppercase tracking-[0.2em] text-xs md:text-sm ${muted}`}>
+            <FadeIn as="p" y={8} className={`font-blair font-bold uppercase tracking-[0.2em] text-xs md:text-sm ${muted}`}>
                 {eyebrow}
-            </p>
-            <h2 id={id} className="font-blair font-medium uppercase tracking-[0.04em] leading-tight text-[clamp(1.75rem,4vw,2.75rem)]">
-                {title}
-            </h2>
-            {intro && <p className={`text-base md:text-lg leading-relaxed ${muted}`}>{intro}</p>}
+            </FadeIn>
+            <SplitText
+                as="h2"
+                id={id}
+                text={title}
+                delay={0.15}
+                className="font-blair font-medium uppercase tracking-[0.04em] leading-tight text-[clamp(1.75rem,4vw,2.75rem)]"
+            />
+            {intro && (
+                <FadeIn as="p" delay={0.45} className={`text-base md:text-lg leading-relaxed ${muted}`}>
+                    {intro}
+                </FadeIn>
+            )}
         </div>
     )
 }

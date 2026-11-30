@@ -1,4 +1,5 @@
 import SectionHeading from "@/_components/ui/SectionHeading"
+import { FadeIn, Stagger, StaggerItem } from "@/_components/motion"
 import { container } from "@/_components/ui/styles"
 import { STATS } from "@/_data/site"
 
@@ -14,22 +15,22 @@ export default function AboutSection() {
                     />
                 </div>
                 <div className="flex flex-col gap-6 text-base md:text-lg leading-relaxed text-foreground lg:col-span-7">
-                    <p>
+                    <FadeIn as="p" delay={0.2}>
                         A Pearson Hardman nasceu da sociedade entre Jessica Pearson e Daniel Hardman, que assumiram
                         uma firma tradicional de Manhattan e a transformaram em uma das mais temidas da cidade.
                         Hoje, sob a liderança de Jessica Pearson como sócia-gerente, representamos corporações,
                         executivos e investidores nos casos em que o resultado não admite segunda tentativa.
-                    </p>
-                    <p>
+                    </FadeIn>
+                    <FadeIn as="p" delay={0.35}>
                         Nossa cultura é simples: contratamos apenas os melhores, preparamos cada caso como se fosse
                         a julgamento e só sentamos à mesa quando já sabemos onde queremos chegar.
-                    </p>
+                    </FadeIn>
                 </div>
             </div>
             <div className={`${container} mt-16 md:mt-24`}>
-                <dl className="grid grid-cols-1 border-t-2 border-gray-300 sm:grid-cols-3">
+                <Stagger as="dl" stagger={0.15} className="grid grid-cols-1 border-t-2 border-gray-300 sm:grid-cols-3">
                     {STATS.map((stat) => (
-                        <div
+                        <StaggerItem
                             key={stat.label}
                             className="flex flex-col gap-3 border-b-2 border-gray-300 py-8 sm:border-b-0 sm:border-r-2 sm:px-8 sm:first:pl-0 sm:last:border-r-0"
                         >
@@ -39,9 +40,9 @@ export default function AboutSection() {
                             <dd className="order-1 font-blair font-medium text-[clamp(2.5rem,5vw,3.5rem)] leading-none">
                                 {stat.value}
                             </dd>
-                        </div>
+                        </StaggerItem>
                     ))}
-                </dl>
+                </Stagger>
             </div>
         </section>
     )

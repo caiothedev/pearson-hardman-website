@@ -1,5 +1,6 @@
 import Image from "next/image"
 import SectionHeading from "@/_components/ui/SectionHeading"
+import { Stagger, StaggerItem } from "@/_components/motion"
 import { container } from "@/_components/ui/styles"
 import { PARTNERS } from "@/_data/site"
 
@@ -13,7 +14,7 @@ export default function PartnersSection() {
                     title="Os nomes por trás dos casos."
                     intro="Cada cliente da Pearson Hardman é atendido diretamente por um sócio. É assim que trabalhamos."
                 />
-                <ul className="mt-14 md:mt-20 grid grid-cols-1 gap-10 md:grid-cols-3 lg:grid-cols-4 md:gap-8">
+                <Stagger as="ul" stagger={0.06} className="mt-14 md:mt-20 grid grid-cols-1 gap-10 md:grid-cols-3 lg:grid-cols-4 md:gap-8">
                     {PARTNERS.map((partner) => (
                         <li key={partner.name} className="flex flex-col gap-6">
                             <div
@@ -35,18 +36,18 @@ export default function PartnersSection() {
                             </div>
                             <div className="flex flex-col gap-2">
                                 <div className="flex flex-col gap-1">
-                                    <h3 className="font-bold font-blair text-lg md:text-xl">
+                                    <StaggerItem as="h3" className="font-bold font-blair text-lg md:text-xl">
                                         {partner.name}
-                                    </h3>
-                                    <p className="font-blair font-bold uppercase text-xs text-gray-500">
+                                    </StaggerItem>
+                                    <StaggerItem as="p" className="font-blair font-bold uppercase text-xs text-gray-500">
                                         {partner.role}
-                                    </p>
+                                    </StaggerItem>
                                 </div>
-                                <p className="mt-2 text-base leading-relaxed text-foreground">{partner.bio}</p>
+                                <StaggerItem as="p" className="mt-2 text-base leading-relaxed text-foreground">{partner.bio}</StaggerItem>
                             </div>
                         </li>
                     ))}
-                </ul>
+                </Stagger>
             </div>
         </section>
     )

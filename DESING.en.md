@@ -126,7 +126,7 @@ Use `clamp()` for fluid sizing, for example:
 | Treatment | Black and white with a slight bluish tint and high contrast |
 | Format | WebP or AVIF, served via `next/image` |
 | Hero | Full-width image with a dark gradient overlay to ensure text contrast. The `.hero-image-gradient` class already exists (as an empty class) in `globals.css` |
-| Portraits | Monograms or illustrations. Do not use photos of the actors (see [document 02](./02-produto-e-conteudo.md#aspectos-legais-e-de-propriedade-intelectual)) |
+| Portraits | Monograms or illustrations. Do not use photos of the actors |
 | Alt text | Decorative images use `alt=""`. Images containing content must have a description |
 | `quality` | `HeroSection` uses `quality="100"`. Values ​​between 75 and 85 significantly reduce file size without any visible loss in quality |
 
@@ -140,9 +140,36 @@ links.
 All new animations must respect this preference (in Tailwind, use
 `motion-safe:` and `motion-reduce:`).
 
+### Text animations (framer-motion)
+
+Components live in `src/_components/motion/` and are imported from
+`@/_components/motion`. They are Client Components but can be used inside
+Server Components as usual.
+
+| Component | Effect | Used in |
+| --- | --- | --- |
+| `MotionProvider` | `LazyMotion` (`domAnimation` only, `strict` mode) + `MotionConfig reducedMotion="user"` | `src/app/layout.tsx` |
+| `SplitText` | Reveals text word by word from behind a mask | Hero `h1`, `SectionHeading` `h2`, quote, `StatusPage` |
+| `FadeIn` | Block that rises slightly and fades in | Eyebrows, paragraphs, buttons, `PageHeader` |
+| `Stagger` + `StaggerItem` | Items that appear in sequence | Stats, practice areas, partners, requirements, contact |
+
+Rules:
+
+- **Only once.** Everything animates when it enters the viewport (`once: true`)
+  or on mount (`trigger="mount"`, for above-the-fold content). Nothing repeats.
+- **Short and quiet.** 6–16 px offsets, `EASE_OUT` curve
+  (`[0.22, 1, 0.36, 1]`), 0.5–0.9 s durations.
+- **Use `m.*`, never `motion.*`.** `LazyMotion` runs in `strict` mode.
+- **Reduced motion.** With `prefers-reduced-motion`, `MotionConfig` turns off
+  the offsets and keeps only the opacity fade.
+- **Screen readers.** `SplitText` keeps the full sentence in an `sr-only` span
+  and marks the animated words `aria-hidden`.
+- **Don't animate elements with `.transition-normal`.** CSS `transition: all`
+  fights framer-motion. Animate the text inside instead (as in the practice-area cards).
+
 ## Accessibility
 
-- A single `h1` per page, with a heading hierarchy that contains no skipped levels. - "Skip to content" link at the beginning of the `Header`.
+- A single `h1` per page, with a heading hierarchy that contains no skipped levels.
 - Visible focus on all interactive elements. Do not remove the `outline` without
 providing a replacement.
 - Contrast must adhere to the [Colors](#contraste-wcag-21) table.

@@ -1,5 +1,6 @@
 import ContactForm from "@/_components/ContactForm"
 import SectionHeading from "@/_components/ui/SectionHeading"
+import { Stagger, StaggerItem } from "@/_components/motion"
 import { container } from "@/_components/ui/styles"
 import { ADDRESS } from "@/_data/site"
 
@@ -19,30 +20,30 @@ export default function ContactSection() {
                         intro="Respondemos a cada solicitação pessoalmente. Se o assunto for urgente, ligue."
                         tone="dark"
                     />
-                    <dl className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-1">
-                        <div className="flex flex-col gap-2">
+                    <Stagger as="dl" stagger={0.1} delay={0.5} className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-1">
+                        <StaggerItem className="flex flex-col gap-2">
                             <dt className="font-blair font-bold uppercase tracking-[0.2em] text-xs text-gray-400-dark">Endereço</dt>
                             <dd className="text-base leading-relaxed">
                                 {ADDRESS.street}<br />{ADDRESS.city}
                             </dd>
-                        </div>
-                        <div className="flex flex-col gap-2">
+                        </StaggerItem>
+                        <StaggerItem className="flex flex-col gap-2">
                             <dt className="font-blair font-bold uppercase tracking-[0.2em] text-xs text-gray-400-dark">Telefone</dt>
                             <dd className="text-base">
                                 <a href={ADDRESS.phoneHref} className="underline underline-offset-4 decoration-white-text/30 hover:decoration-white-text transition-fast">
                                     {ADDRESS.phone}
                                 </a>
                             </dd>
-                        </div>
-                        <div className="flex flex-col gap-2">
+                        </StaggerItem>
+                        <StaggerItem className="flex flex-col gap-2">
                             <dt className="font-blair font-bold uppercase tracking-[0.2em] text-xs text-gray-400-dark">Fax</dt>
                             <dd className="text-base">
-                                <a href={ADDRESS.fax} className="underline underline-offset-4 decoration-white-text/30 hover:decoration-white-text transition-fast">
+                                <a href={ADDRESS.faxHref} className="underline underline-offset-4 decoration-white-text/30 hover:decoration-white-text transition-fast">
                                     {ADDRESS.fax}
                                 </a>
                             </dd>
-                        </div>
-                    </dl>
+                        </StaggerItem>
+                    </Stagger>
                 </div>
                 <div className="lg:col-span-7">
                     <ContactForm />
