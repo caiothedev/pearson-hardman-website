@@ -78,6 +78,7 @@ export const USERS: User[] = [
         password: "eu-sou-a-donna",
         role: "assistant",
         title: "Assistente executiva. Ela já sabia que você ia entrar.",
+        image: "/images/users/donna-paulsen.jpg",
     },
     {
         id: "rachel-zane",
@@ -87,6 +88,7 @@ export const USERS: User[] = [
         password: "eu-sou-filha-de-advogado",
         role: "assistant",
         title: "Assistente executiva. Harvard um dia.",
+        image: "/images/users/rachel-zane.jpg",
     },
     {
         id: "katrina-bennett",
@@ -96,8 +98,24 @@ export const USERS: User[] = [
         password: "sou-uma-associada",
         role: "associate",
         title: "Associada. Boa, mas não é tão quanto.",
+        image: "/images/users/katrina-bennett.jpg",
     },
 ]
 
 /** Sócios que podem ser responsáveis por um cliente. */
 export const PARTNER_ROLES: UserRole[] = ["managing-partner", "senior-partner", "partner"]
+
+/** Nome de cada função na interface. */
+export const ROLE_LABELS: Record<UserRole, string> = {
+    "managing-partner": "Sócia-gerente",
+    "senior-partner": "Sócio sênior",
+    partner: "Sócio",
+    associate: "Associado",
+    assistant: "Assistente",
+}
+
+/** O que aparece no lugar de "seus clientes" para quem não é sócio. */
+export const NO_CLIENTS_MESSAGE: Partial<Record<UserRole, string>> = {
+    associate: "Associados não têm clientes. Têm o Louis, Daniel e o Harvey.",
+    assistant: "A Donna não precisa de clientes. Os clientes é que precisam da Donna.",
+}

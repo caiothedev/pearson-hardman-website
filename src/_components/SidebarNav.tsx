@@ -9,6 +9,8 @@ const LINKS = [
     { href: "/dashboard", label: "Painel" },
     { href: "/dashboard/clients", label: "Clientes" },
     { href: "/dashboard/contracts", label: "Contratos" },
+    { href: "/dashboard/financial", label: "Financeiro" },
+    { href: "/dashboard/profile", label: "Perfil" },
 ] as const
 
 function isActive(pathname: string | null, href: string) {

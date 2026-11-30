@@ -16,7 +16,7 @@ Internal area at `/dashboard`, behind a login. Everything is mocked: no database
 | `src/_lib/actions.ts` | `login` and `logout` Server Actions |
 | `src/proxy.ts` | Optimistic redirect from `/dashboard` to `/login` when there is no cookie |
 
-Routes: `/login`, `/forgot-password`, `/dashboard`, `/dashboard/clients`, `/dashboard/clients/[id]` and `/dashboard/contracts`.
+Routes: `/login`, `/forgot-password`, `/dashboard`, `/dashboard/clients`, `/dashboard/clients/[id]`, `/dashboard/contracts`, `/dashboard/profile` and `/dashboard/financial`.
 Demo credentials are listed on the login screen. To use a different session secret, set `SESSION_SECRET` in `.env.local`.
 
 With `cacheComponents` on, nothing reads the cookie outside a `<Suspense>` boundary: the layout and headings ship in the static shell, and user data streams in.

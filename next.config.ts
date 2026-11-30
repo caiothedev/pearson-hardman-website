@@ -42,6 +42,19 @@ const nextConfig: NextConfig = {
     cacheComponents: true,
     partialPrefetching: true,
     poweredByHeader: false,
+    images: {
+        // As imagens de /public só mudam a cada deploy. Para trocar uma, troque o
+        // nome do arquivo: a URL nova não reaproveita o cache antigo.
+        minimumCacheTTL: 60 * 60 * 24 * 30,
+        formats: ["image/avif", "image/webp"],
+        qualities: [75, 80],
+    },
+    experimental: {
+        // Reaproveita o RSC das páginas dinâmicas (intranet)
+        staleTimes: {
+            dynamic: 30,
+        },
+    },
     async headers() {
         return [{ source: "/:path*", headers: securityHeaders }]
     },

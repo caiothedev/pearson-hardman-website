@@ -5,9 +5,9 @@ import Panel, { dashboardContainer, panelHeading } from "@/_components/dashboard
 import PanelSkeleton from "@/_components/dashboard/PanelSkeleton"
 import ContractsTable from "@/_components/dashboard/ContractsTable"
 import { ClientStatusBadge } from "@/_components/dashboard/StatusBadge"
-import { getClients, getContracts, getCurrentUser, type SessionUser } from "@/_lib/data"
+import { getClients, getContracts, getCurrentUser } from "@/_lib/data"
 import { formatCurrency } from "@/_lib/format"
-import { PARTNER_ROLES } from "@/_data/users"
+import { NO_CLIENTS_MESSAGE, PARTNER_ROLES } from "@/_data/users"
 
 export default function DashboardHome() {
     return (
@@ -17,12 +17,6 @@ export default function DashboardHome() {
             </Suspense>
         </div>
     )
-}
-
-/** O que aparece no lugar de "seus clientes" para quem não é sócio. */
-const NO_CLIENTS_MESSAGE: Partial<Record<SessionUser["role"], string>> = {
-    associate: "Associados não têm clientes. Têm o Harvey.",
-    assistant: "A Donna não precisa de clientes. Os clientes é que precisam da Donna.",
 }
 
 async function Overview() {

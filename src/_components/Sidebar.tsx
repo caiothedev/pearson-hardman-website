@@ -22,7 +22,7 @@ async function UserCard() {
 
     return (
         <div className="flex flex-row items-center justify-between gap-5">
-            <div className="flex min-w-0 items-center gap-3">
+            <div className="group flex min-w-0 items-center gap-3">
                 <Avatar name={user.name} initials={user.initials} image={user.image} />
                 <div className="flex min-w-0 flex-col">
                     <span className="truncate font-bold text-sm" title={user.name}>

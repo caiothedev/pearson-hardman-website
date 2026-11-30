@@ -16,7 +16,7 @@ Esse documento referência outros markdonws da documentação do site corporativ
 | `src/_lib/actions.ts` | Server Actions de `login` e `logout` |
 | `src/proxy.ts` | Redirecionamento otimista de `/dashboard` para `/login` sem cookie |
 
-Rotas: `/login`, `/forgot-password`, `/dashboard`, `/dashboard/clients`, `/dashboard/clients/[id]` e `/dashboard/contracts`.
+Rotas: `/login`, `/forgot-password`, `/dashboard`, `/dashboard/clients`, `/dashboard/clients/[id]`, `/dashboard/contracts`, `/dashboard/profile` e `/dashboard/financial`.
 As credenciais de demonstração aparecem na própria tela de login. Para usar outro segredo de sessão, defina `SESSION_SECRET` no `.env.local`.
 
 Com `cacheComponents` ligado, nada lê o cookie fora de um `<Suspense>`: o layout e os títulos vão no shell estático, e os dados do usuário chegam por streaming.

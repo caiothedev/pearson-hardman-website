@@ -18,7 +18,7 @@ export default function HeroSection() {
                 quality={80}
                 sizes="100vw"
                 draggable={false}
-                className="-z-20 object-cover object-[50%_20%]"
+                className="-z-20 bg-black-background object-cover object-[50%_20%]"
             />
             <div aria-hidden="true" className="hero-image-gradient absolute inset-0 -z-10" />
             <div className={`${container} flex flex-col items-center justify-end gap-5 pt-40 pb-16 text-center md:gap-7 md:pb-24`}>

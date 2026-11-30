@@ -13,8 +13,8 @@ export default function Error({ error, retry }: { error: unknown; retry: () => v
     return (
         <StatusPage
             eyebrow="Erro inesperado"
-            title="Objeção. Algo saiu do roteiro."
-            description="Ocorreu um erro ao carregar esta página. Tente novamente; se o problema continuar, volte ao início."
+            title="Objeção! Algo saiu do roteiro."
+            description="Ocorreu um erro ao carregar esta página. Tente novamente e se o problema continuar, volte ao início."
         >
             <Button variant="dark" onClick={() => retry()}>Tentar novamente</Button>
             <LinkButton href="/" variant="outline-dark">Voltar ao início</LinkButton>

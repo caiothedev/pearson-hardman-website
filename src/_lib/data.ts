@@ -25,6 +25,18 @@ export const getCurrentUser = cache(async (): Promise<SessionUser> => {
     return { id, name, initials, title, role, image }
 })
 
+/**
+ * Perfil do usuário logado. Inclui o e-mail porque é o próprio dono quem vê;
+ * use só em Server Components, nunca repasse para componentes cliente.
+ */
+export type Profile = SessionUser & Pick<User, "email">
+
+export async function getProfile(): Promise<Profile> {
+    const user = await getCurrentUser()
+    const email = USERS.find((item) => item.id === user.id)?.email ?? ""
+    return { ...user, email }
+}
+
 export type ClientWithPartner = Client & { partnerName: string; contracts: Contract[] }
 
 function withRelations(client: Client): ClientWithPartner {
