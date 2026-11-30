@@ -33,7 +33,7 @@ function ActiveNav() {
 function NavList({ pathname }: { pathname: string | null }) {
     return (
         <nav aria-label="Navegação interna" className="border-t border-white-text/10 md:border-t-0">
-            <ul className="flex flex-row overflow-x-auto md:flex-col md:px-3">
+            <ul className="flex flex-row overflow-x-auto scrollbar-hide md:flex-col md:px-3">
                 {LINKS.map((link) => {
                     const active = isActive(pathname, link.href)
                     return (
@@ -52,16 +52,6 @@ function NavList({ pathname }: { pathname: string | null }) {
                         </li>
                     )
                 })}
-                <li className="ml-auto md:hidden">
-                    <form action={logout}>
-                        <button
-                            type="submit"
-                            className="cursor-pointer whitespace-nowrap px-4 py-3 font-blair font-bold uppercase tracking-[0.2em] text-xs text-gray-400-dark hover:text-white-text"
-                        >
-                            Sair
-                        </button>
-                    </form>
-                </li>
             </ul>
         </nav>
     )

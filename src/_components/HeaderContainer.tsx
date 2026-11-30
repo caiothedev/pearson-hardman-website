@@ -9,7 +9,7 @@ const layout = "flex h-16 md:h-20 flex-row items-center justify-between gap-8 md
 function Logo({ href }: { href: string }) {
     return (
         <Link href={href} aria-label="Pearson Hardman, página inicial" className="flex flex-col leading-none">
-            <span className="pearson-hardman-font whitespace-nowrap font-medium uppercase text-sm sm:text-base md:text-lg">
+            <span className="pearson-hardman-font whitespace-nowrap font-medium uppercase text-sm sm:text-base md:text-lg px-0.5">
                 Pearson Hardman
             </span>
         </Link>

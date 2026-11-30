@@ -21,18 +21,19 @@ export default function PartnersSection() {
                                 aria-hidden="true"
                                 className="relative flex aspect-[4/5] items-center justify-center overflow-hidden bg-black-background text-white-text"
                             >
-                                <div>
-                                    <span className="absolute inset-6" />
+                                {partner.image ? (
                                     <Image 
                                         src={partner.image}
                                         alt={partner.name}
                                         fill
                                         className="object-cover"
+                                        draggable={false}
                                     />
+                                ) : (
                                     <span className="font-blair font-light text-[clamp(4rem,7vw,4.5rem)] tracking-[0.1em]">
                                         {partner.initials}
                                     </span>
-                                </div>
+                                )}
                             </div>
                             <div className="flex flex-col gap-2">
                                 <div className="flex flex-col gap-1">

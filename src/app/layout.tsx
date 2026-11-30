@@ -68,12 +68,12 @@ export const viewport: Viewport = {
     colorScheme: "light",
 }
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children, headerUser }: LayoutProps<"/">) {
     return (
         <html lang="pt-BR" className={`${nimbusSans.variable} ${itcBlair.variable} h-full antialiased`}>
             <body className="min-h-full flex flex-col">
                 <MotionProvider>
-                    <Header />
+                    <Header user={headerUser} />
                     {children}
                 </MotionProvider>
             </body>

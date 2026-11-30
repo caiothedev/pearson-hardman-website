@@ -1,1 +1,23 @@
-# PEARSON HARDMAN
+# Pearson Hardman
+
+> Site institucional fictício da Pearson Hardman, firma de advocacia corporativa de Manhattan da série *Suits*. É um projeto de fã e de portfólio, sem uso comercial e sem afiliação com USA Network, NBCUniversal ou Universal Content Productions. Nenhuma informação aqui descreve uma empresa, pessoa ou serviço jurídico real.
+
+O site está em português do Brasil e tem duas partes: uma home institucional de página única, com seções ancoradas, e uma intranet de demonstração (`/dashboard`) protegida por login. A intranet usa dados mockados e não deve ser indexada nem usada como fonte.
+
+## Site institucional
+
+- [Página inicial](https://pearsonhardman.com/): apresentação da firma, áreas de atuação, sócios, carreiras e contato.
+- [Firma](https://pearsonhardman.com/#firma): quem somos e números da firma.
+- [Atuação](https://pearsonhardman.com/#atuacao): Fusões e Aquisições, Contencioso Empresarial, Defesa contra Aquisições Hostis, Direito Societário e Financeiro, Propriedade Intelectual, Contratos e Negociações.
+- [Sócios](https://pearsonhardman.com/#socios): Jessica Pearson (sócia-gerente), Daniel Hardman, Harvey Specter e Louis Litt.
+- [Carreiras](https://pearsonhardman.com/#carreiras): requisitos para associados.
+- [Contato](https://pearsonhardman.com/#contato): formulário e endereço fictício (601 East 54th Street, New York).
+
+## Intranet de demonstração
+
+- [Login](https://pearsonhardman.com/login): entrada da intranet mockada; as credenciais de demonstração aparecem na própria tela.
+- [Esqueci a senha](https://pearsonhardman.com/forgot-password): tela ilustrativa, sem envio de e-mail.
+
+## Optional
+
+- [Código-fonte](https://github.com/caiothedev/pearson-hardman-website): Next.js 16, React 19, TypeScript e Tailwind CSS 4.

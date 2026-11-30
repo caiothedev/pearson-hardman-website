@@ -3,24 +3,32 @@
 import { usePathname } from "next/navigation"
 import { logout } from "@/_lib/actions"
 
+type HeaderActionsProps = {
+    children: React.ReactNode
+    user?: React.ReactNode
+}
+
 /**
- * Navegação e CTA do Header. Na intranet (`/dashboard`) dão lugar ao botão de
- * sair: quem está lá dentro já navega pela sidebar e não precisa agendar reunião.
+ * Navegação e CTA do Header. Na intranet (`/dashboard`) dão lugar ao avatar e ao
+ * botão de sair: quem está lá dentro já navega pela sidebar e não precisa agendar reunião.
  */
-export default function HeaderActions({ children }: { children: React.ReactNode }) {
+export default function HeaderActions({ children, user }: HeaderActionsProps) {
     const pathname = usePathname()
     const isDashboard = pathname === "/dashboard" || pathname.startsWith("/dashboard/")
 
     if (isDashboard) {
         return (
-            <form action={logout} className="ml-auto shrink-0">
-                <button
-                    type="submit"
-                    className="cursor-pointer font-blair font-bold uppercase tracking-[0.2em] text-xs text-gray-400-dark transition-fast hover:text-white-text"
-                >
-                    Sair
-                </button>
-            </form>
+            <div className="on-dark ml-auto flex shrink-0 flex-row items-center gap-4 md:gap-5">
+                {user}
+                <form action={logout}>
+                    <button
+                        type="submit"
+                        className="cursor-pointer font-blair font-bold uppercase tracking-[0.2em] text-xs text-gray-400-dark transition-fast hover:text-white-text"
+                    >
+                        Sair
+                    </button>
+                </form>
+            </div>
         )
     }
 
