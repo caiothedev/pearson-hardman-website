@@ -22,9 +22,12 @@ export default function Footer() {
                         <address className="not-italic text-sm leading-relaxed text-gray-400-dark">
                             <p>{ADDRESS.street}</p>
                             <p>{ADDRESS.city}</p>
-                            <p className="mt-2">
+                            <p className="flex flex-col mt-2">
                                 <a href={ADDRESS.phoneHref} className={linkClass}>
                                     {ADDRESS.phone}
+                                </a>
+                                <a href={ADDRESS.faxHref} className={linkClass}>
+                                    {ADDRESS.fax}
                                 </a>
                             </p>
                         </address>
@@ -33,7 +36,7 @@ export default function Footer() {
                         troca de idioma
                     </button>
                 </div>
-                <div className="grid grid-cols-1 gap-10 sm:grid-cols-3 lg:col-span-8">
+                <div className="grid grid-cols-1 md:gap-8 lg:gap-9 xl:gap-10 sm:grid-cols-3 lg:col-span-8">
                     <nav aria-labelledby="footer-firma" className="flex flex-col gap-2">
                         <h2 id="footer-firma" className={headingClass}>Firma</h2>
                         <ul className="flex flex-col gap-3">
@@ -60,6 +63,13 @@ export default function Footer() {
                             <li><Link href="/#contato" className={linkClass}>Agende uma reunião</Link></li>
                             <li><Link href="/#carreiras" className={linkClass}>Trabalhe conosco</Link></li>
                             <li><a href={ADDRESS.phoneHref} className={linkClass}>{ADDRESS.phone}</a></li>
+                        </ul>
+                    </nav>
+                    <nav aria-labelledby="footer-contato" className="flex flex-col gap-2">
+                        <h2 id="footer-contato" className={headingClass}>Interno</h2>
+                        <ul className="flex flex-col gap-3">
+                            <li><Link href="/manifest" className={linkClass}>Manifesto</Link></li>
+                            <li><Link href="/dashboard" className={linkClass}>Acesso ao sistema</Link></li>
                         </ul>
                     </nav>
                 </div>
