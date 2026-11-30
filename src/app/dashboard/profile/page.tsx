@@ -59,11 +59,24 @@ async function Profile() {
                 title={user.name}
                 description="Sempre revise seus dados para garantir uma comunicação e postura eficaz dentro da firma."
             />
-            <div className="flex flex-row border-2 border-r-none border-gray-300 bg-white-background">
-                <div className="flex aspect-[4/3] object-cover">
-                    <Image src={user.image || "/images/users/default.jpg"} alt={user.name} className="size-full overflow-hidden object-cover" />
+            <Panel className="flex flex-col sm:flex-row">
+                <div className="shrink-0 border-b-2 border-gray-300 p-4 sm:border-b-0 sm:border-r-2 sm:p-0">
+                    <div className="relative flex aspect-[3/4] w-32 items-center justify-center overflow-hidden bg-gray-800 text-white-text sm:w-48 lg:w-56">
+                        {user.image ? (
+                            <Image
+                                src={user.image}
+                                alt={`Foto de ${user.name}`}
+                                fill
+                                sizes="(min-width: 1024px) 424px, (min-width: 640px) 392px, 288px"
+                                draggable={false}
+                                className="object-cover object-top"
+                            />
+                        ) : (
+                            <span aria-label={user.name} className="font-blair font-medium text-3xl tracking-[0.1em]">{user.initials}</span>
+                        )}
+                    </div>
                 </div>
-                <Panel>
+                <div className="min-w-0 flex-1">
                     <div className="border-b-2 border-gray-300 px-4 py-4">
                         <h2 className={panelHeading}>Dados pessoais</h2>
                     </div>
@@ -75,8 +88,8 @@ async function Profile() {
                             </div>
                         ))}
                     </dl>
-                </Panel>
-            </div>
+                </div>
+            </Panel>
             <div className="grid grid-cols-1 gap-10 2xl:grid-cols-3">
                 <Panel className="2xl:col-span-2">
                     <div className="border-b-2 border-gray-300 px-4 py-4">

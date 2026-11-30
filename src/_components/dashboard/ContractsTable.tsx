@@ -6,7 +6,7 @@ import type { Contract } from "@/_data/contracts"
 type Row = Contract & { clientName?: string }
 
 const th = "px-4 py-3 text-left font-blair font-bold uppercase tracking-[0.15em] text-[0.65rem] text-gray-500 whitespace-nowrap"
-const td = "px-4 py-4 align-top"
+const td = "px-4 py-4 align-center"
 
 /** Tabela de contratos. Com `showClient`, mostra a coluna do cliente com link. */
 export default function ContractsTable({ contracts, showClient = false }: { contracts: Row[]; showClient?: boolean }) {

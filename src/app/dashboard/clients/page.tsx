@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 }
 
 const th = "px-4 py-3 text-left font-blair font-bold uppercase tracking-[0.15em] text-[0.65rem] text-gray-500 whitespace-nowrap"
-const td = "px-4 py-4 align-top"
+const td = "px-4 py-4 align-center"
 
 export default function Clients() {
     return (

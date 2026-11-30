@@ -122,3 +122,41 @@ export const CONTACT_SUBJECTS = [
     "Contratos e Negociações",
     "Outro assunto",
 ]
+
+/** Texto da página /manifest. */
+export const MANIFESTO = {
+    eyebrow: "Manifesto",
+    title: "O que nos trouxe até aqui.",
+    intro:
+        "Toda firma tem regras escritas. Estas são as que nunca precisaram estar em um contrato: o jeito como a Pearson Hardman pensa, trabalha e decide quando ninguém está olhando.",
+    principles: [
+        {
+            title: "Vencer é o padrão.",
+            text: "Não aceitamos um caso para participar dele. Cada processo é preparado como se fosse a julgamento, porque o outro lado precisa saber, desde a primeira reunião, que estamos dispostos a ir até o fim.",
+        },
+        {
+            title: "A preparação decide antes do juiz.",
+            text: "Lemos cada página, cada cláusula, cada nota de rodapé. A vantagem quase sempre está no detalhe que a outra parte decidiu pular.",
+        },
+        {
+            title: "O cliente vem primeiro. A firma, sempre.",
+            text: "Defendemos nossos clientes com tudo o que temos. Mas nenhum caso vale o nome na parede, e nenhum resultado justifica comprometê-lo.",
+        },
+        {
+            title: "Nossa palavra é um contrato.",
+            text: "O que dizemos, cumprimos. Uma reputação leva uma carreira inteira para ser construída e uma manhã para ser perdida. Não pretendemos descobrir qual das duas é mais rápida.",
+        },
+        {
+            title: "Contratamos os melhores. E exigimos o melhor deles.",
+            text: "Talento abre a porta; dedicação mantém a cadeira. Associados, assistentes e sócios são cobrados pelo mesmo padrão, e é por isso que confiam uns nos outros.",
+        },
+        {
+            title: "Lealdade se retribui.",
+            text: "Quem protege a firma é protegido por ela. Em uma cidade onde todos negociam tudo, essa é a única coisa que não colocamos na mesa.",
+        },
+    ],
+    closing:
+        "Nosso nome está na parede porque cada pessoa desta firma decidiu que perder não era uma opção. Se o seu caso exige o mesmo, você sabe onde nos encontrar.",
+    signature: "Jessica Pearson",
+    signatureRole: "Sócia-gerente",
+}

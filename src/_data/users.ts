@@ -31,7 +31,7 @@ export const USERS: User[] = [
         image: "/images/users/jessica-pearson.jpg",
     },
     {
-        id: "harvey-specter",
+        id: "harvey-reginald-specter",
         name: "Harvey Specter",
         initials: "HS",
         email: "harvey@pearsonhardman.com",

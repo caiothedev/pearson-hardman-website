@@ -4,6 +4,7 @@ import { redirect } from "next/navigation"
 import { USERS, type User } from "@/_data/users"
 import { CLIENTS, type Client } from "@/_data/clients"
 import { CONTRACTS, type Contract } from "@/_data/contracts"
+import { EXPENSES, type Expense } from "@/_data/expenses"
 import { getSessionUserId } from "@/_lib/session"
 
 /**
@@ -66,4 +67,10 @@ export async function getContracts(): Promise<ContractWithClient[]> {
         ...contract,
         clientName: CLIENTS.find((client) => client.id === contract.clientId)?.name ?? "Cliente desconhecido",
     })).sort((a, b) => b.startDate.localeCompare(a.startDate))
+}
+
+/** Custos operacionais do ano fiscal, do maior para o menor. */
+export async function getExpenses(): Promise<Expense[]> {
+    await getCurrentUser()
+    return [...EXPENSES].sort((a, b) => b.amount - a.amount)
 }

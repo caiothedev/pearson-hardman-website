@@ -65,8 +65,8 @@ export default function Footer() {
                             <li><a href={ADDRESS.phoneHref} className={linkClass}>{ADDRESS.phone}</a></li>
                         </ul>
                     </nav>
-                    <nav aria-labelledby="footer-contato" className="flex flex-col gap-2">
-                        <h2 id="footer-contato" className={headingClass}>Interno</h2>
+                    <nav aria-labelledby="footer-interno" className="flex flex-col gap-2">
+                        <h2 id="footer-interno" className={headingClass}>Interno</h2>
                         <ul className="flex flex-col gap-3">
                             <li><Link href="/manifest" className={linkClass}>Manifesto</Link></li>
                             <li><Link href="/dashboard" className={linkClass}>Acesso ao sistema</Link></li>
