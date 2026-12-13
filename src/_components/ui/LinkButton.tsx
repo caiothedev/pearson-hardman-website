@@ -1,15 +1,15 @@
-import Link from "next/link"
+import LocalizedLink from "@/_components/LocalizedLink"
 import { buttonClasses, type ButtonVariant } from "./styles"
 
-type LinkButtonProps = Omit<React.ComponentProps<typeof Link>, "href"> & {
+type LinkButtonProps = Omit<React.ComponentProps<typeof LocalizedLink>, "href"> & {
     href: string
     variant?: ButtonVariant
 }
 
 export default function LinkButton({ href, variant = "primary", className, children, ...rest }: LinkButtonProps) {
     return (
-        <Link href={href} className={buttonClasses(variant, className)} {...rest}>
+        <LocalizedLink href={href} className={buttonClasses(variant, className)} {...rest}>
             {children}
-        </Link>
+        </LocalizedLink>
     )
 }

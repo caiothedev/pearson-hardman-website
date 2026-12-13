@@ -43,7 +43,7 @@ Defined within `:root` and exposed to Tailwind via `@theme inline` in
 | `--black-text` | `text-black-text` | `#000000` | Default `body` text |
 
 There are also `themeColor: "#0A0A0A"` and `colorScheme: "light"` defined in the `viewport` within
-`src/app/layout.tsx`.
+`src/app/[locale]/layout.tsx`.
 
 ### Contrast (WCAG 2.1)
 
@@ -148,7 +148,7 @@ Server Components as usual.
 
 | Component | Effect | Used in |
 | --- | --- | --- |
-| `MotionProvider` | `LazyMotion` (`domAnimation` only, `strict` mode) + `MotionConfig reducedMotion="user"` | `src/app/layout.tsx` |
+| `MotionProvider` | `LazyMotion` (`domAnimation` only, `strict` mode) + `MotionConfig reducedMotion="user"` | `src/app/[locale]/layout.tsx` |
 | `SplitText` | Reveals text word by word from behind a mask | Hero `h1`, `SectionHeading` `h2`, quote, `StatusPage` |
 | `FadeIn` | Block that rises slightly and fades in | Eyebrows, paragraphs, buttons, `PageHeader` |
 | `Stagger` + `StaggerItem` | Items that appear in sequence | Stats, practice areas, partners, requirements, contact |
@@ -175,7 +175,7 @@ providing a replacement.
 - Contrast must adhere to the [Colors](#contraste-wcag-21) table.
 - The mobile menu must include `aria-expanded` and `aria-controls` attributes,
 and must close when the `Esc` key is pressed.
-- `lang="pt-BR"` is already defined in the `<html>` tag.
+- `<html lang>` is derived from the locale prefix in the current route.
 - The custom scrollbar (`::-webkit-scrollbar`) only works in WebKit- and
 Blink-based browsers. Firefox uses the default scrollbar, which is acceptable.
 

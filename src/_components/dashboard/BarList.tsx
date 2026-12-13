@@ -1,5 +1,6 @@
-import Link from "next/link"
+import LocalizedLink from "@/_components/LocalizedLink"
 import { formatCurrency, formatPercent } from "@/_lib/format"
+import type { Locale } from "@/_i18n/locales"
 
 export type BarListItem = {
     key: string
@@ -13,6 +14,7 @@ export type BarListItem = {
 
 type BarListProps = {
     items: BarListItem[]
+    locale: Locale
     /** Base do percentual exibido ao lado do valor. Padrão: soma dos itens. */
     total?: number
 }
@@ -27,7 +29,7 @@ const TONES = {
  * Gráfico de barras horizontais em lista. Cada linha já traz rótulo, valor e
  * percentual em texto, então a barra é só reforço visual (aria-hidden).
  */
-export default function BarList({ items, total }: BarListProps) {
+export default function BarList({ items, total, locale }: BarListProps) {
     if (items.length === 0) {
         return <p className="px-4 py-8 text-sm text-gray-500">Sem dados para mostrar.</p>
     }
@@ -40,9 +42,9 @@ export default function BarList({ items, total }: BarListProps) {
             {items.map((item) => {
                 const width = max > 0 ? Math.max((item.value / max) * 100, item.value > 0 ? 1 : 0) : 0
                 const label = item.href ? (
-                    <Link href={item.href} className="font-bold text-blue-strong underline-offset-4 hover:underline">
+                    <LocalizedLink href={item.href} className="font-bold text-blue-strong underline-offset-4 hover:underline">
                         {item.label}
-                    </Link>
+                    </LocalizedLink>
                 ) : (
                     <span className="font-bold">{item.label}</span>
                 )
@@ -55,8 +57,8 @@ export default function BarList({ items, total }: BarListProps) {
                                 {item.detail && <span className="text-xs text-gray-500">{item.detail}</span>}
                             </span>
                             <span className="whitespace-nowrap tabular-nums">
-                                <span className="font-bold">{formatCurrency(item.value)}</span>
-                                <span className="ml-2 text-xs text-gray-500">{formatPercent(base > 0 ? item.value / base : 0)}</span>
+                                <span className="font-bold">{formatCurrency(item.value, locale)}</span>
+                                <span className="ml-2 text-xs text-gray-500">{formatPercent(base > 0 ? item.value / base : 0, locale)}</span>
                             </span>
                         </div>
                         <div aria-hidden="true" className="h-2 w-full bg-gray-100">

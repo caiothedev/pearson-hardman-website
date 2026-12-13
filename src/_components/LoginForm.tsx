@@ -1,9 +1,10 @@
 "use client"
 
-import Link from "next/link"
 import { useActionState, useState } from "react"
 import Button from "@/_components/ui/Button"
 import { login, type LoginState } from "@/_lib/actions"
+import LocalizedLink from "@/_components/LocalizedLink"
+import type { Locale } from "@/_i18n/locales"
 
 type DemoAccount = { name: string; title: string; email: string; password: string }
 
@@ -11,7 +12,7 @@ const labelClass = "font-blair font-bold uppercase tracking-[0.2em] text-xs text
 const inputClass =
     "w-full min-h-12 bg-transparent border-0 border-b-2 border-gray-300 px-0 py-3 text-base text-black-text placeholder:text-gray-500 focus:border-black-text transition-fast aria-[invalid=true]:border-red-700"
 
-export default function LoginForm({ demoAccounts }: { demoAccounts: DemoAccount[] }) {
+export default function LoginForm({ demoAccounts, locale }: { demoAccounts: DemoAccount[]; locale: Locale }) {
     const [state, action, pending] = useActionState<LoginState, FormData>(login, {})
     const [email, setEmail] = useState("")
     const [password, setPassword] = useState("")
@@ -24,6 +25,7 @@ export default function LoginForm({ demoAccounts }: { demoAccounts: DemoAccount[
     return (
         <div className="flex flex-col gap-12">
             <form action={action} className="flex flex-col gap-8" aria-describedby={state.error ? "login-erro" : undefined}>
+                <input type="hidden" name="locale" value={locale} />
                 <div className="flex flex-col gap-2">
                     <label htmlFor="email" className={labelClass}>E-mail</label>
                     <input
@@ -36,9 +38,9 @@ export default function LoginForm({ demoAccounts }: { demoAccounts: DemoAccount[
                 <div className="flex flex-col gap-2">
                     <div className="flex items-baseline justify-between gap-4">
                         <label htmlFor="password" className={labelClass}>Senha</label>
-                        <Link href="/forgot-password" className="text-sm text-blue-strong underline-offset-4 hover:underline">
+                        <LocalizedLink href="/forgot-password" className="text-sm text-blue-strong underline-offset-4 hover:underline">
                             Esqueceu a senha?
-                        </Link>
+                        </LocalizedLink>
                     </div>
                     <input
                         id="password" name="password" type="password" autoComplete="current-password" required

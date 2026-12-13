@@ -3,10 +3,13 @@
 import { redirect } from "next/navigation"
 import { USERS } from "@/_data/users"
 import { createSession, deleteSession } from "@/_lib/session"
+import { DEFAULT_LOCALE, isLocale } from "@/_i18n/locales"
 
 export type LoginState = { error?: string; email?: string }
 
 export async function login(_state: LoginState, formData: FormData): Promise<LoginState> {
+    const localeValue = String(formData.get("locale") ?? "")
+    const locale = isLocale(localeValue) ? localeValue : DEFAULT_LOCALE
     const email = String(formData.get("email") ?? "").trim().toLowerCase()
     const password = String(formData.get("password") ?? "")
 
@@ -21,10 +24,12 @@ export async function login(_state: LoginState, formData: FormData): Promise<Log
     }
 
     await createSession(user.id)
-    redirect("/dashboard")
+    redirect(`/${locale}/dashboard`)
 }
 
-export async function logout() {
+export async function logout(formData: FormData) {
+    const localeValue = String(formData.get("locale") ?? "")
+    const locale = isLocale(localeValue) ? localeValue : DEFAULT_LOCALE
     await deleteSession()
-    redirect("/login")
+    redirect(`/${locale}/login`)
 }

@@ -31,6 +31,12 @@ A fictional corporate website for Pearson Hardman, the Manhattan law firm from t
 | **Profile** | |
 | ![User profile](./docs/screenshots/dashboard-profile.webp) | |
 
+## About this project
+
+I created this project with two goals: to learn and put my web development skills into practice, and to show my admiration for *Suits*. I wanted to imagine what Pearson Hardman’s own website could look like, while turning that idea into a practical portfolio project.
+
+The process began with research into the firm, its people, and the visual language of the series. I used those references to shape the site’s monochromatic, corporate direction, then built the institutional page and a mock intranet with login, clients, contracts, and financial views. Along the way, I practiced building with Next.js, React, TypeScript, and Tailwind CSS, including responsive layouts and session-based access patterns.
+
 ## Getting started
 
 ```bash

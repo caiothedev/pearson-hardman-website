@@ -22,8 +22,8 @@ A fictional corporate website for **Pearson Hardman**, the law firm from the
 series *Suits*. It is a non-commercial fan and portfolio project. It has two
 parts:
 
-- **Institutional site** (`/`): a one-page home with anchored sections.
-- **Intranet** (`/dashboard`): a mocked internal area behind a login, with
+- **Institutional site** (`/pt-BR`): a one-page home with anchored sections.
+- **Intranet** (`/pt-BR/dashboard`): a mocked internal area behind a login, with
   clients and contracts. No database, no sign-up, no e-mail.
 
 ## Stack
@@ -66,15 +66,15 @@ Running `tsc` before a build reports them as missing; that is expected.
 ```text
 src/
 ├── app/                  Routes (App Router)
-│   ├── (auth)/           /login and /forgot-password (split-screen layout)
-│   ├── (og-meta-images)/ Generated Open Graph and Twitter images
-│   ├── dashboard/        Intranet (protected)
-│   └── page.tsx          Home: composes the sections in _components/mainSections
+│   ├── [locale]/         Localized routes and locale-aware root layout
+│   ├── (root)/           Entry route (`/` → `/pt-BR`)
+│   └── globals.css       Global styles
 ├── _components/
 │   ├── mainSections/     One component per home section
 │   ├── dashboard/        Intranet building blocks (Panel, PageHeader, tables)
 │   ├── motion/           Text animations (framer-motion)
 │   └── ui/               Primitives: Button, LinkButton, SectionHeading, styles.ts
+├── _i18n/                 Supported locales, URL helpers and locale metadata
 ├── _data/                Mocked content and data (site, users, clients, contracts)
 ├── _lib/                 Session, data access layer, Server Actions, formatters
 ├── fonts/                ITC Blair and Nimbus Sans L via next/font/local
@@ -123,7 +123,8 @@ The intranet is a **mock**, but it follows real patterns. Keep them:
 
 ## Content and language
 
-- The interface is in **Brazilian Portuguese** (`lang="pt-BR"`).
+- Current copy is in **Brazilian Portuguese**. The locale prefix in each URL
+  determines `<html lang>`; translations are maintained separately.
 - Editorial text lives in `src/_data/site.ts`, not inside components.
 - Everything is fiction based on *Suits*. Do not use photos of the actors for
   new portraits, and keep the non-affiliation notice in the footer.

@@ -1,7 +1,8 @@
-import Link from "next/link"
+import LocalizedLink from "@/_components/LocalizedLink"
 import { ContractStatusBadge } from "@/_components/dashboard/StatusBadge"
 import { formatCurrency, formatDate } from "@/_lib/format"
 import type { Contract } from "@/_data/contracts"
+import type { Locale } from "@/_i18n/locales"
 
 type Row = Contract & { clientName?: string }
 
@@ -9,7 +10,11 @@ const th = "px-4 py-3 text-left font-blair font-bold uppercase tracking-[0.15em]
 const td = "px-4 py-4 align-center"
 
 /** Tabela de contratos. Com `showClient`, mostra a coluna do cliente com link. */
-export default function ContractsTable({ contracts, showClient = false }: { contracts: Row[]; showClient?: boolean }) {
+export default function ContractsTable({ contracts, showClient = false, locale }: {
+    contracts: Row[]
+    showClient?: boolean
+    locale: Locale
+}) {
     if (contracts.length === 0) {
         return <p className="px-4 py-8 text-sm text-gray-500">Nenhum contrato. Por enquanto.</p>
     }
@@ -35,13 +40,13 @@ export default function ContractsTable({ contracts, showClient = false }: { cont
                             </td>
                             {showClient && (
                                 <td className={td}>
-                                    <Link href={`/dashboard/clients/${contract.clientId}`} className="text-blue-strong underline-offset-4 hover:underline">
+                                    <LocalizedLink href={`/dashboard/clients/${contract.clientId}`} className="text-blue-strong underline-offset-4 hover:underline">
                                         {contract.clientName}
-                                    </Link>
+                                    </LocalizedLink>
                                 </td>
                             )}
-                            <td className={`${td} whitespace-nowrap text-gray-500`}>{formatDate(contract.startDate)}</td>
-                            <td className={`${td} whitespace-nowrap font-bold text-right tabular-nums`}>{formatCurrency(contract.value)}</td>
+                            <td className={`${td} whitespace-nowrap text-gray-500`}>{formatDate(contract.startDate, locale)}</td>
+                            <td className={`${td} whitespace-nowrap font-bold text-right tabular-nums`}>{formatCurrency(contract.value, locale)}</td>
                             <td className={td}><ContractStatusBadge status={contract.status} /></td>
                         </tr>
                     ))}

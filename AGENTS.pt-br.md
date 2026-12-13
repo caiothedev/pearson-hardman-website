@@ -22,8 +22,8 @@ Site corporativo fictício da **Pearson Hardman**, a firma de advocacia da séri
 *Suits*. É um projeto de fã e de portfólio, sem fins comerciais. Tem duas
 partes:
 
-- **Site institucional** (`/`): uma home de página única com seções ancoradas.
-- **Intranet** (`/dashboard`): área interna mockada, protegida por login, com
+- **Site institucional** (`/pt-BR`): uma home de página única com seções ancoradas.
+- **Intranet** (`/pt-BR/dashboard`): área interna mockada, protegida por login, com
   clientes e contratos. Sem banco de dados, sem cadastro, sem e-mail.
 
 ## Stack
@@ -66,15 +66,15 @@ Rodar `tsc` antes de um build acusa que eles não existem; isso é esperado.
 ```text
 src/
 ├── app/                  Rotas (App Router)
-│   ├── (auth)/           /login e /forgot-password (layout em tela dividida)
-│   ├── (og-meta-images)/ Imagens Open Graph e Twitter geradas
-│   ├── dashboard/        Intranet (protegida)
-│   └── page.tsx          Home: compõe as seções de _components/mainSections
+│   ├── [locale]/         Rotas localizadas e layout raiz que define o idioma
+│   ├── (root)/           Entrada (`/` → `/pt-BR`)
+│   └── globals.css       Estilos globais
 ├── _components/
 │   ├── mainSections/     Um componente por seção da home
 │   ├── dashboard/        Blocos da intranet (Panel, PageHeader, tabelas)
 │   ├── motion/           Animações de texto (framer-motion)
 │   └── ui/               Primitivos: Button, LinkButton, SectionHeading, styles.ts
+├── _i18n/                 Locales suportados, helpers de URL e metadados
 ├── _data/                Conteúdo e dados mockados (site, users, clients, contracts)
 ├── _lib/                 Sessão, camada de acesso a dados, Server Actions, formatadores
 ├── fonts/                ITC Blair e Nimbus Sans L via next/font/local
@@ -127,7 +127,8 @@ A intranet é **mockada**, mas segue padrões reais. Mantenha-os:
 
 ## Conteúdo e idioma
 
-- A interface é em **português do Brasil** (`lang="pt-BR"`).
+- Os textos atuais estão em **português do Brasil**. O prefixo da URL define
+  o locale e `<html lang>`; as traduções são mantidas separadamente.
 - Os textos editoriais ficam em `src/_data/site.ts`, não dentro dos componentes.
 - Tudo é ficção baseada em *Suits*. Não use fotos dos atores em novos retratos e
   mantenha o aviso de não afiliação no rodapé.

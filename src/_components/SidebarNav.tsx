@@ -1,9 +1,8 @@
 "use client"
 
 import { Suspense } from "react"
-import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { logout } from "@/_lib/actions"
+import LocalizedLink from "@/_components/LocalizedLink"
 
 const LINKS = [
     { href: "/dashboard", label: "Painel" },
@@ -15,7 +14,8 @@ const LINKS = [
 
 function isActive(pathname: string | null, href: string) {
     if (pathname === null) return false
-    return href === "/dashboard" ? pathname === href : pathname.startsWith(href)
+    const localizedPathname = pathname.replace(/^\/[a-z]{2}-[A-Z]{2}/, "")
+    return href === "/dashboard" ? localizedPathname === href : localizedPathname.startsWith(href)
 }
 
 export default function SidebarNav() {
@@ -38,7 +38,7 @@ function NavList({ pathname }: { pathname: string | null }) {
                     const active = isActive(pathname, link.href)
                     return (
                         <li key={link.href}>
-                            <Link
+                            <LocalizedLink
                                 href={link.href}
                                 aria-current={active ? "page" : undefined}
                                 className={`block whitespace-nowrap border-b-2 px-4 py-3 font-blair font-bold uppercase tracking-[0.2em] text-xs transition-fast md:border-b-0 md:border-l-2 md:px-3 ${
@@ -48,7 +48,7 @@ function NavList({ pathname }: { pathname: string | null }) {
                                 }`}
                             >
                                 {link.label}
-                            </Link>
+                            </LocalizedLink>
                         </li>
                     )
                 })}

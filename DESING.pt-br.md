@@ -43,7 +43,7 @@ Definidos em `:root` e expostos ao Tailwind via `@theme inline`, em
 | `--black-text` | `text-black-text` | `#000000` | Texto padrão do `body` |
 
 Também há `themeColor: "#0A0A0A"` e `colorScheme: "light"` no `viewport` de
-`src/app/layout.tsx`.
+`src/app/[locale]/layout.tsx`.
 
 ### Contraste (WCAG 2.1)
 
@@ -151,7 +151,7 @@ de Server Components normalmente.
 
 | Componente | Efeito | Onde é usado |
 | --- | --- | --- |
-| `MotionProvider` | `LazyMotion` (só `domAnimation`, modo `strict`) + `MotionConfig reducedMotion="user"` | `src/app/layout.tsx` |
+| `MotionProvider` | `LazyMotion` (só `domAnimation`, modo `strict`) + `MotionConfig reducedMotion="user"` | `src/app/[locale]/layout.tsx` |
 | `SplitText` | Revela o texto palavra por palavra, por trás de uma máscara | `h1` do hero, `h2` do `SectionHeading`, citação, `StatusPage` |
 | `FadeIn` | Bloco que sobe levemente e aparece | Eyebrows, parágrafos, botões, `PageHeader` |
 | `Stagger` + `StaggerItem` | Itens que aparecem em cascata | Estatísticas, áreas de atuação, sócios, requisitos, contato |
@@ -178,7 +178,7 @@ Regras:
 - Contraste conforme a tabela de [Cores](#contraste-wcag-21).
 - O menu mobile precisa de `aria-expanded`, `aria-controls` e fechar com
   `Esc`.
-- `lang="pt-BR"` já está definido no `<html>`.
+- `<html lang>` é definido pelo locale no prefixo da rota atual.
 - A barra de rolagem personalizada (`::-webkit-scrollbar`) só funciona em
   navegadores baseados em WebKit e Blink. O Firefox usa a padrão, o que é
   aceitável.

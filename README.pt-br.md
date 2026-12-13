@@ -31,6 +31,12 @@ Site corporativo fictício da Pearson Hardman, a firma de advocacia de Manhattan
 | **Perfil** | |
 | ![Perfil do usuário](./docs/screenshots/dashboard-profile.webp) | |
 
+## Sobre o projeto
+
+Criei este projeto com dois objetivos: aprender e colocar em prática meus conhecimentos de desenvolvimento web, e demonstrar minha admiração por *Suits*. Quis imaginar como seria o próprio site da Pearson Hardman e transformar essa ideia em um projeto de portfólio funcional.
+
+O processo começou com uma pesquisa sobre a firma, seus personagens e a identidade visual da série. Usei essas referências para definir uma direção monocromática e corporativa e, em seguida, desenvolvi o site institucional e uma intranet fictícia com login, clientes, contratos e informações financeiras. Durante o desenvolvimento, pratiquei Next.js, React, TypeScript e Tailwind CSS, incluindo a criação de layouts responsivos e padrões de acesso baseados em sessão.
+
 ## Como rodar
 
 ```bash
